@@ -1,2 +1,61 @@
-﻿@code {
+@using System.ComponentModel.DataAnnotations
+
+<main>
+    @* novalidate を指定して、ブラウザ標準のクライアント側検証によるフォーム送信の阻止を行わないようにします。 *@
+    <EditForm Model="@model" OnValidSubmit="HandleValidSubmit" novalidate>
+        <DataAnnotationsValidator />
+
+        <div>
+            @* Label コンポーネント (.NET 11 以降) は、[Display] 属性の表示名を見出しにした label 要素を描画します。 *@
+            <Label For="@(() => model.Name)">
+                @* 入力検証エラーがあるときだけ aria-invalid 属性を付加します。 *@
+                <IgbInput @bind-Value="model.Name" @bind-Value:event="ValueChanging"
+                          aria-invalid="@(!context.IsValid(() => model.Name))" />
+            </Label>
+            <ValidationMessage For="@(() => model.Name)" />
+        </div>
+
+        <div>
+            <Label For="@(() => model.Email)">
+                <IgbInput DisplayType="InputType.Email" InputMode="email" @bind-Value="model.Email" @bind-Value:event="ValueChanging"
+                          aria-invalid="@(!context.IsValid(() => model.Email))" />
+            </Label>
+            <ValidationMessage For="@(() => model.Email)" />
+        </div>
+
+        <div>
+            <IgbButton DisplayType="ButtonBaseType.Submit">
+                送信
+            </IgbButton>
+        </div>
+    </EditForm>
+
+    @if (submittedMessage != null)
+    {
+        <p class="submitted-message">@submittedMessage</p>
+    }
+</main>
+
+@code {
+    public class SampleModel
+    {
+        // エラーメッセージ中の {0} は、[Display] 属性の表示名に置き換わります。
+        [Display(Name = "名前")]
+        [Required(ErrorMessage = "{0}を入力してください")]
+        public string Name { get; set; } = "";
+
+        [Display(Name = "メールアドレス")]
+        [Required(ErrorMessage = "{0}を入力してください")]
+        [EmailAddress(ErrorMessage = "{0}として正しくない書式が入力されています")]
+        public string Email { get; set; } = "";
+    }
+
+    private SampleModel model = new();
+
+    private string? submittedMessage;
+
+    private void HandleValidSubmit()
+    {
+        this.submittedMessage = $"入力検証をパスしました。(名前: {this.model.Name}, メールアドレス: {this.model.Email})";
+    }
 }
