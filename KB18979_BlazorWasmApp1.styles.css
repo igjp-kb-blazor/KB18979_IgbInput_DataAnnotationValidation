@@ -1,0 +1,64 @@
+/* /App.razor.rz.scp.css */
+/*
+IgbInput 自身の入力検証 (ブラウザ標準の制約検証) によるエラー表示を抑止します。
+(IgbInput は入力検証エラーのとき、カスタム状態 "ig-invalid" になります)
+*/
+[b-5oi22vapd7] igc-input:state(ig-invalid):not(:focus-within)::part(input) {
+    border-color: var(--border-color);
+    box-shadow: none;
+}
+
+[b-5oi22vapd7] igc-input:state(ig-invalid):focus-within::part(input) {
+    border-color: var(--focused-border-color);
+    box-shadow: 0 0 0 .25rem var(--focused-secondary-color);
+}
+
+/*
+Blazor のフォーム検証によって入力検証エラーとなった IgbInput には aria-invalid 属性が付加される前提で、
+この属性が付いている IgbInput の入力要素に赤枠を表示します。
+*/
+[b-5oi22vapd7] igc-input[aria-invalid]:not(:focus-within)::part(input),
+[b-5oi22vapd7] igc-input[aria-invalid]:focus-within::part(input) {
+    border-color: var(--error-secondary-color);
+    box-shadow: 0 0 0 .25rem var(--error-shadow-color);
+}
+
+
+
+/* 以下はこのサンプルプログラムの見た目を整えるためのスタイル指定です。 */
+main[b-5oi22vapd7] {
+    max-width: 600px;
+    padding: 24px;
+    margin: 0 auto;
+}
+
+[b-5oi22vapd7] form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+    [b-5oi22vapd7] form > div:has(label) {
+        display: flex;
+        flex-direction: column;
+        height: 68px;
+        --caption-width: 128px;
+    }
+
+    /* 1 列目に Label コンポーネントが出力する表示名、2 列目に IgbInput を配置します。 */
+    [b-5oi22vapd7] form > div label {
+        display: grid;
+        grid-template-columns: var(--caption-width) 1fr;
+        align-items: center;
+    }
+
+    [b-5oi22vapd7] form > div .validation-message {
+        color: salmon;
+        font-size: 0.8rem;
+        margin: 8px 0 0 var(--caption-width);
+    }
+
+.submitted-message[b-5oi22vapd7] {
+    margin-top: 24px;
+    color: seagreen;
+}
